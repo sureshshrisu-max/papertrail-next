@@ -27,7 +27,7 @@ export const deadlineOf = (order: OrderView): Day => order.neededSooner ?? order
 
 /**
  * Working days until the deadline, minus one for each step still to do. An order due tomorrow
- * with four steps to go is in more trouble than one due today that only needs posting.
+ * with four steps to go is in more trouble than one due today with two.
  */
 export function spareDays(order: OrderView, today: Day): number {
   return workingDaysBetween(today, deadlineOf(order)) - stepsToGo(order);
