@@ -113,10 +113,11 @@ describe('the daily list', () => {
   });
 
   it('forgets the follow-up when the order moves', async () => {
-    await change('PT-1009', { type: 'FOLLOW_UP', from: 'ON_HOLD', note: 'Asked Owen', actor });
-    expect(await picked()).not.toContain('PT-1009');
-    await change('PT-1009', { type: 'RELEASE', from: 'ON_HOLD', actor });
-    expect(await picked()).toContain('PT-1009');
+    await change('PT-1001', { type: 'FOLLOW_UP', from: 'SUBMITTED', note: 'Emailed the office', actor });
+    expect(await picked()).not.toContain('PT-1001');
+    // Still waiting on someone else, but for a new reason that nobody has chased yet.
+    await change('PT-1001', { type: 'HOLD', from: 'SUBMITTED', reason: 'Office wants a new form', actor });
+    expect(await picked()).toContain('PT-1001');
   });
 });
 
