@@ -16,7 +16,7 @@
     "db:reset": "node -e \"require('node:fs').rmSync('papertrail.db', { force: true })\""
   },
   "dependencies": {
-    "better-sqlite3": "^13.2.0",
+    "better-sqlite3": "^12.11.1",
     "drizzle-orm": "^0.45.4",
     "next": "^16.5.3",
     "react": "^19.3.1",
